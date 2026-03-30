@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Approval Anggota</h2>
+
+<div id="list"></div>
+
+<script>
+async function load(){
+ const res = await fetch('/admin/members');
+ const data = await res.json();
+
+ list.innerHTML = data.map(m => `
+  <div>
+   ${m.callsign} - ${m.nama} (${m.status})
+   <button onclick="approve(${m.id})">Approve</button>
+  </div>
+ `).join('');
+}
+
+async function approve(id){
+ await fetch('/admin/approve/'+id,{method:'POST'});
+ load();
+}
+
+load();
+</script>
+
+</body>
+</html>
